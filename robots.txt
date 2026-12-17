@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://coloradomountainsports.com/sitemap.xml
