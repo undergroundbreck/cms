@@ -3,6 +3,13 @@
   // mobile menu
   var mb=document.querySelector('.menu-btn'),mn=document.querySelector('.mnav');
   if(mb&&mn)mb.addEventListener('click',function(){var o=mn.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+  // close the menu when a link is tapped; same-page anchors (e.g. /#visit) scroll after it closes
+  if(mb&&mn)mn.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;
+    mn.classList.remove('open');mb.setAttribute('aria-expanded',false);
+    var u=new URL(a.href,location.href);
+    if(u.origin===location.origin&&u.pathname===location.pathname&&u.hash){e.preventDefault();
+      if(location.hash!==u.hash)history.pushState(null,'',u.hash);
+      var id=u.hash.slice(1);setTimeout(function(){if(id==='visit'&&typeof fromUrl==='function')fromUrl();else{var el=document.getElementById(id);if(el)el.scrollIntoView({block:'start'})}},60)}});
   // highlight shop card from ?s= or #hash
   // shop tabs + lazy street maps
   function loadMap(p){var m=p&&p.querySelector('.vmap');if(!m||m.dataset.done)return;m.dataset.done=1;fetch(m.dataset.map).then(function(r){return r.text()}).then(function(t){m.insertAdjacentHTML('beforeend',t)}).catch(function(){m.innerHTML='<img src="'+m.dataset.map+'" alt="" style="width:100%;height:100%;object-fit:cover">'})}
