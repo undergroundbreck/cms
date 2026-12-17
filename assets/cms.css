@@ -417,3 +417,13 @@ section.pad + .splitwrap{padding-top:0}
 .glinks.g4{grid-template-columns:repeat(2,1fr)}
 .sport:after{background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.15) 70%)}
 @media (max-width:620px){.glinks.g4{grid-template-columns:1fr}}
+/* ===== v7 apparel list ===== */
+.aplist{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:1fr;border-top:1px solid #d6d3cc}
+.aplist li{border-bottom:1px solid #d6d3cc}
+.aplist a{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:15px 2px;text-decoration:none;color:#111}
+.aplist strong{font-family:"Bebas Neue",Impact;font-weight:400;font-size:24px;line-height:1;letter-spacing:.01em}
+.aplist span{font-size:13px;color:#6b6964;text-align:right;flex:1}
+.aplist a:after{content:"\2192";color:#e4611c;font-weight:700;transition:transform .15s}
+.aplist a:hover strong{color:#e4611c}
+.aplist a:hover:after{transform:translateX(3px)}
+@media (max-width:620px){.aplist{grid-template-columns:1fr}.aplist strong{font-size:22px}}
