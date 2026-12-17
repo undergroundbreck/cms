@@ -74,3 +74,6 @@
       .catch(function(){m.textContent='Something went sideways. Try again?'});
   });
 })();
+
+/* town page street maps: inline the SVG so its labels use the page fonts */
+(function(){[].forEach.call(document.querySelectorAll('.tmap[data-map]'),function(m){fetch(m.getAttribute('data-map')).then(function(r){return r.text()}).then(function(t){m.insertAdjacentHTML('beforeend',t)}).catch(function(){})})})();
