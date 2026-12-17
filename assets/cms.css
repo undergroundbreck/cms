@@ -427,3 +427,4 @@ section.pad + .splitwrap{padding-top:0}
 .aplist a:hover strong{color:#e4611c}
 .aplist a:hover:after{transform:translateX(3px)}
 @media (max-width:620px){.aplist{grid-template-columns:1fr}.aplist strong{font-size:22px}}
+.hright{margin-left:auto}
