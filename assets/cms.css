@@ -463,3 +463,24 @@ section.pad + .splitwrap{padding-top:0}
 @media (max-width:620px){.offer tbody th{width:44%;font-size:13px;padding:10px 8px}.offer td{padding:10px 4px}.offer thead th{font-size:18px;padding:10px 4px}.offer td.tbd{font-size:10px;letter-spacing:.02em}}
 .offer thead th:first-child{width:46%}
 @media (max-width:620px){.offer thead th:first-child{width:40%}}
+/* ===== v10 durango features + CT finishers ===== */
+.feat{padding-top:24px}
+.feat2{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.fcard{position:relative;min-height:520px;color:#fff;overflow:hidden;background:#111;display:flex;align-items:flex-end}
+.fcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fcard:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(0,0,0,.92) 22%,rgba(0,0,0,.5) 62%,rgba(0,0,0,.2))}
+.fcard .fin{position:relative;z-index:2;padding:36px}
+.fcard h2{font-size:clamp(40px,4.4vw,60px);margin:8px 0 12px;color:#fff}
+.fcard p{color:#e6e4df;margin:0 0 16px;max-width:560px}
+.fcard .eyebrow{color:#f08a4b}
+.fcard .chips{margin-bottom:18px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{border-top:3px solid #e4611c;padding-top:16px}
+.step b{font-family:"Bebas Neue",Impact;font-weight:400;font-size:44px;color:#e4611c;line-height:1}
+.step h3{font-family:"Bebas Neue",Impact;font-weight:400;font-size:30px;margin:6px 0 8px;line-height:1}
+.step p{margin:0;color:#444}
+.ctdark h2{color:#fff}
+.ctdark p,.ctdark li{color:#d6d3cc}
+.ctdark a{color:#fff}
+@media (max-width:980px){.feat2{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.fcard{min-height:460px}}
+@media (max-width:620px){.steps{grid-template-columns:1fr}.fcard .fin{padding:26px 20px}}
