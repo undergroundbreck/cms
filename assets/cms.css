@@ -397,3 +397,23 @@ footer{background:#0b0b0c;color:#cfcdc8;font-size:14px;padding-top:48px}
  .introband p{font-size:15px;text-align:left}
  .hero2 h1{font-size:56px}
 }
+/* ===== v6 dial-in ===== */
+.vpanel{align-items:stretch}
+.vtext h2{font-size:clamp(42px,4.2vw,58px)}
+.vmap{height:auto;min-height:480px}
+.split .bgimg{object-position:center 18%}
+.split .shade:before{background:linear-gradient(0deg,rgba(0,0,0,.92) 18%,rgba(0,0,0,.55) 62%,rgba(0,0,0,.25))}
+.brands{gap:6px}
+.brands a{background:transparent;border-color:#d6d3cc;padding:7px 11px;font-size:11px}
+.ug{font-size:14px}
+.glinks.g4{grid-template-columns:repeat(4,1fr)}
+.frow{gap:10px 28px}
+.crumbs a{color:#fff}
+.prose h2:first-child{margin-top:0}
+.aside{top:120px}
+section.pad + .splitwrap{padding-top:0}
+@media (max-width:980px){.glinks.g4{grid-template-columns:1fr 1fr}.vmap{min-height:380px}}
+@media (max-width:620px){.glinks.g4{grid-template-columns:1fr}.vmap{min-height:320px}}
+.glinks.g4{grid-template-columns:repeat(2,1fr)}
+.sport:after{background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.15) 70%)}
+@media (max-width:620px){.glinks.g4{grid-template-columns:1fr}}

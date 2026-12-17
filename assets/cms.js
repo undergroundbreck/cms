@@ -22,7 +22,7 @@
     else rows=[['Every day','10am to 6pm']];
     if(h)h.innerHTML=rows.map(function(r){return '<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('');
     if(note&&!ret('2027-01-02T00:00:00-07:00'))note.hidden=true;
-    var f=document.querySelector('[data-hours=ft]');if(f){f.innerHTML='<span>Salida, '+rows[0][0].replace('Every day','every day').replace('Today, ','')+'</span><b>'+rows[0][1].replace(' to ',' &ndash; ')+'</b>'}
+    var f=document.querySelector('[data-hours=ft]');if(f){f.innerHTML='<span>Salida'+(rows[0][0].indexOf('Dec 24')>-1?', thru Dec 24':rows[0][0].indexOf('Christmas')>-1?', Christmas Day':', every day')+'</span><b>'+rows[0][1].replace(' to ',' &ndash; ')+'</b>'}
   })();
   // map draw + pins
   var map=document.querySelector('.routemap');
