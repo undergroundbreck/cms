@@ -484,3 +484,4 @@ section.pad + .splitwrap{padding-top:0}
 .ctdark a{color:#fff}
 @media (max-width:980px){.feat2{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.fcard{min-height:460px}}
 @media (max-width:620px){.steps{grid-template-columns:1fr}.fcard .fin{padding:26px 20px}}
+.vphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
