@@ -517,3 +517,14 @@ section.pad + .splitwrap{padding-top:0}
 @media (max-width:620px){.f5top{padding:32px 0 24px;gap:18px}.f5top .cms{height:52px}.f5con{width:100%;justify-content:space-between;gap:14px}.f5shops{grid-template-columns:1fr;gap:12px}.f5shop{padding:22px 20px}.f5shop .lg img{height:44px}.f5links{padding:36px 0 28px;gap:32px 20px}.f5links>div:first-child,.f5rent{grid-column:1/-1}.f5links li a{display:inline-block;padding:4px 0}.f5note{text-align:left}}
 /* the shop address always reads cream on the dark panel */
 .visit .vaddr{color:#f2ede2}
+/* 12/24/26 phone hero: copy sits up top, skiers stay clear below the buttons */
+@media (max-width:620px){
+.hero2{min-height:660px;align-items:flex-start}
+.hero2 .bg{object-position:43% 50%}
+.hero2:after{background:linear-gradient(180deg,rgba(20,20,22,.6) 0%,rgba(20,20,22,.38) 48%,rgba(20,20,22,0) 66%)}
+.hero2 .in{padding:32px 16px 0}
+.hero2 h1{margin:12px 0 16px}
+.hero2 p{font-size:16px;margin:0 0 22px}
+.hero2 .btn{padding:15px 20px}
+}
+@media (max-width:390px){.hero2 .ctas{flex-wrap:nowrap;gap:8px}.hero2 .btn{padding:14px 13px;font-size:12px;white-space:nowrap}}
