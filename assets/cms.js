@@ -2,10 +2,12 @@
   var UTM='utm_source=coloradomountainsports.com&utm_medium=referral&utm_campaign=cms_hub';
   // mobile menu
   var mb=document.querySelector('.menu-btn'),mn=document.querySelector('.mnav');
-  if(mb&&mn)mb.addEventListener('click',function(){var o=mn.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+  function menu(o){mn.classList.toggle('open',o);document.documentElement.classList.toggle('mm-lock',o);mb.setAttribute('aria-expanded',o);if(o){mn.scrollTop=0;mn.querySelector('.mm-x').focus({preventScroll:true})}}
+  if(mb&&mn){mb.addEventListener('click',function(){menu(true)});mn.querySelector('.mm-x').addEventListener('click',function(){menu(false);mb.focus()});addEventListener('keydown',function(e){if(e.key==='Escape'&&mn.classList.contains('open')){menu(false);mb.focus()}});addEventListener('pageshow',function(e){if(e.persisted)menu(false)});
+    mn.querySelectorAll('[data-until]').forEach(function(a){if(Date.now()>=Date.parse(a.dataset.until))a.hidden=true})}
   // close the menu when a link is tapped; same-page anchors (e.g. /#visit) scroll after it closes
   if(mb&&mn)mn.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;
-    mn.classList.remove('open');mb.setAttribute('aria-expanded',false);
+    menu(false);
     var u=new URL(a.href,location.href);
     if(u.origin===location.origin&&u.pathname===location.pathname&&u.hash){e.preventDefault();
       if(location.hash!==u.hash)history.pushState(null,'',u.hash);
