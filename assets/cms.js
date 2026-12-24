@@ -15,7 +15,7 @@
   function loadMap(p){var m=p&&p.querySelector('.vmap[data-map]');if(!m||m.dataset.done)return;m.dataset.done=1;fetch(m.dataset.map).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){m.insertAdjacentHTML('beforeend',t)}).catch(function(){m.innerHTML='<img src="'+m.dataset.map+'" alt="" style="width:100%;height:100%;object-fit:cover">'})}
   function showTab(t,scroll){var tabs=document.querySelectorAll('.vtabs button');if(!tabs.length)return false;var ok=false;
     tabs.forEach(function(b){var on=b.dataset.t===t;if(on)ok=true;b.setAttribute('aria-selected',on);var p=document.getElementById(b.dataset.t);if(p){p.hidden=!on;if(on)loadMap(p)}});
-    if(ok&&scroll)setTimeout(function(){document.getElementById('visit').scrollIntoView({block:'start'})},60);return ok}
+    if(ok&&scroll){var go=function(){document.getElementById('visit').scrollIntoView({block:'start',behavior:'instant'})},moved=false;['wheel','touchstart','keydown','mousedown'].forEach(function(e){addEventListener(e,function(){moved=true},{passive:true,once:true})});/* land again after the product rows above load in */[60,900,2000,3500].forEach(function(t){setTimeout(function(){if(!moved)go()},t)})}return ok}
   document.querySelectorAll('.vtabs button').forEach(function(b){b.addEventListener('click',function(){showTab(b.dataset.t)})});
   var vis=document.getElementById('visit');
   if(vis){if('IntersectionObserver' in window){var vo=new IntersectionObserver(function(es){if(es[0].isIntersecting){loadMap(vis.querySelector('.vpanel:not([hidden])'));vo.disconnect()}},{rootMargin:'400px'});vo.observe(vis)}else loadMap(vis.querySelector('.vpanel'))}
