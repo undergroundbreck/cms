@@ -12,7 +12,7 @@
       var id=u.hash.slice(1);setTimeout(function(){if(id==='visit'&&typeof fromUrl==='function')fromUrl();else{var el=document.getElementById(id);if(el)el.scrollIntoView({block:'start'})}},60)}});
   // highlight shop card from ?s= or #hash
   // shop tabs + lazy street maps
-  function loadMap(p){var m=p&&p.querySelector('.vmap');if(!m||m.dataset.done)return;m.dataset.done=1;fetch(m.dataset.map).then(function(r){return r.text()}).then(function(t){m.insertAdjacentHTML('beforeend',t)}).catch(function(){m.innerHTML='<img src="'+m.dataset.map+'" alt="" style="width:100%;height:100%;object-fit:cover">'})}
+  function loadMap(p){var m=p&&p.querySelector('.vmap[data-map]');if(!m||m.dataset.done)return;m.dataset.done=1;fetch(m.dataset.map).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){m.insertAdjacentHTML('beforeend',t)}).catch(function(){m.innerHTML='<img src="'+m.dataset.map+'" alt="" style="width:100%;height:100%;object-fit:cover">'})}
   function showTab(t,scroll){var tabs=document.querySelectorAll('.vtabs button');if(!tabs.length)return false;var ok=false;
     tabs.forEach(function(b){var on=b.dataset.t===t;if(on)ok=true;b.setAttribute('aria-selected',on);var p=document.getElementById(b.dataset.t);if(p){p.hidden=!on;if(on)loadMap(p)}});
     if(ok&&scroll)setTimeout(function(){document.getElementById('visit').scrollIntoView({block:'start'})},60);return ok}
@@ -29,7 +29,7 @@
     else rows=[['Every day','10am to 6pm']];
     if(h)h.innerHTML=rows.map(function(r){return '<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('');
     if(note&&!ret('2027-01-02T00:00:00-07:00'))note.hidden=true;
-    var f=document.querySelector('[data-hours=ft]');if(f){f.innerHTML='<span>Salida'+(rows[0][0].indexOf('Dec 24')>-1?', thru Dec 24':rows[0][0].indexOf('Christmas')>-1?', Christmas Day':', every day')+'</span><b>'+rows[0][1].replace(' to ',' &ndash; ')+'</b>'}
+    var f=document.querySelector('[data-hours=ft]');if(f){f.innerHTML='<span>'+(rows[0][0].indexOf('Dec 24')>-1?'Every day thru Dec 24':rows[0][0].indexOf('Christmas')>-1?'Christmas Day':'Every day')+'</span><b>'+rows[0][1].replace(' to ',' &ndash; ')+'</b>'}
   })();
   // map draw + pins
   var map=document.querySelector('.routemap');
@@ -83,4 +83,4 @@
 })();
 
 /* town page street maps: inline the SVG so its labels use the page fonts */
-(function(){[].forEach.call(document.querySelectorAll('.tmap[data-map]'),function(m){fetch(m.getAttribute('data-map')).then(function(r){return r.text()}).then(function(t){m.insertAdjacentHTML('beforeend',t)}).catch(function(){})})})();
+(function(){[].forEach.call(document.querySelectorAll('.tmap[data-map]'),function(m){fetch(m.getAttribute('data-map')).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){m.insertAdjacentHTML('beforeend',t)}).catch(function(){})})})();
