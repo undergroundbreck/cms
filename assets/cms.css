@@ -558,3 +558,44 @@ html.mm-lock,html.mm-lock body{overflow:hidden}
 /* laptop hero: photo runs wider so the skiers sit right of the buttons */
 @media (min-width:621px){.hero2 .bg{width:145%;max-width:none;right:auto;object-position:center 82%}}
 @media (min-width:621px) and (max-width:1180px){.hero2{align-items:flex-start}.hero2 .in{padding-top:44px}}
+
+/* ---- Our story / owner ---- */
+.os-hero{min-height:560px}
+.os-hero img{object-position:center 18%}
+.os-stats{background:var(--orange2);color:#fff}
+.os-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.os-grid div{padding:26px 18px;text-align:center;border-right:1px solid rgba(255,255,255,.25)}
+.os-grid div:last-child{border-right:0}
+.os-grid b{display:block;font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:54px;line-height:1}
+.os-grid span{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.92}
+.os-aside .os-portrait{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;margin:0 0 18px;display:block}
+.os-aside .btn{display:flex;margin-top:10px}
+.os-h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1;margin:8px 0 34px;color:#fff}
+.os-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.os-card{display:flex;flex-direction:column;background:var(--ink2);color:#fff;text-decoration:none;border:1px solid var(--line);overflow:hidden;transition:transform .2s,border-color .2s}
+.os-card:hover{transform:translateY(-4px);border-color:var(--orange2)}
+.os-ph{aspect-ratio:4/3;overflow:hidden;background:#000}
+.os-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.os-card:hover .os-ph img{transform:scale(1.05)}
+.os-bd{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.os-meta{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}
+.os-card h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:34px;line-height:1;margin:8px 0 10px}
+.os-card p{color:#d6d4cf;font-size:15px;margin:0 0 16px}
+.os-go{margin-top:auto;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.os-now{background:var(--orange2);border-color:var(--orange2);justify-content:flex-end}
+.os-now .os-meta{color:#fff;opacity:.85}
+.os-now p{color:#fff}
+.owner-band{background:var(--cream);color:var(--ink)}
+.owner-band .ob{display:grid;grid-template-columns:420px 1fr;gap:56px;align-items:center}
+.owner-band img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;display:block;box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
+.owner-band h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(40px,5vw,66px);line-height:.98;margin:10px 0 18px}
+.owner-band p{font-size:17px;line-height:1.65;max-width:620px}
+.owner-band .eyebrow{color:var(--orange2)}
+.owner-band .ob-stats{display:flex;gap:34px;margin:22px 0 28px;flex-wrap:wrap}
+.owner-band .ob-stats b{display:block;font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:44px;line-height:1;color:var(--orange2)}
+.owner-band .ob-stats span{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.owner-band .btn-line{border-color:var(--ink);color:var(--ink)}
+.owner-band .btn-line:hover{background:var(--ink);color:#fff}
+.owner-band .ctas{display:flex;gap:12px;flex-wrap:wrap}
+@media (max-width:980px){.os-cards{grid-template-columns:repeat(2,1fr)}.owner-band .ob{grid-template-columns:1fr;gap:30px}.owner-band img{max-width:420px}}
+@media (max-width:620px){.os-cards{grid-template-columns:1fr}.os-grid{grid-template-columns:repeat(2,1fr)}.os-grid div:nth-child(2){border-right:0}.os-grid div{border-bottom:1px solid rgba(255,255,255,.25)}.os-grid b{font-size:44px}}
